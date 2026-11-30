@@ -97,3 +97,9 @@ variable "codepipeline_approval_enabled" {
   default     = true
   description = "Add the manual Approval stage before Deploy; false skips it (e.g. dev)."
 }
+
+variable "codepipeline_soapui_enabled" {
+  type        = bool
+  default     = true
+  description = "Add the SoapUI stage after Source; false skips it."
+}
