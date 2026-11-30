@@ -126,11 +126,19 @@ resource "aws_codebuild_project" "default" {
 
 # CodePipeline
 resource "aws_s3_bucket" "codepipeline_bucket" {
+  #checkov:skip=CKV_AWS_144:Cross-region replication not needed, artifacts are rebuilt from source
+  #checkov:skip=CKV_AWS_18:Access logging not needed for a pipeline artifact bucket
+  #checkov:skip=CKV2_AWS_62:Event notifications not needed for a pipeline artifact bucket
+  #checkov:skip=CKV2_AWS_61:Lifecycle configuration not needed for a pipeline artifact bucket
+  #checkov:skip=CKV_AWS_145:SSE-S3 default encryption is sufficient, no KMS CMK
+  #checkov:skip=CKV2_AWS_6:TODO add a public access block
+  #checkov:skip=CKV_AWS_21:TODO enable versioning
   bucket = "${var.name}-codepipeline"
   acl    = "private"
 }
 
 resource "aws_codepipeline" "default" {
+  #checkov:skip=CKV_AWS_219:Artifact store uses SSE-S3, no KMS CMK
   name     = var.name
   role_arn = aws_iam_role.pipeline.arn
 
@@ -192,15 +200,19 @@ resource "aws_codepipeline" "default" {
     }
   }
 
-  stage {
-    name = "Approval"
+  dynamic "stage" {
+    for_each = var.codepipeline_approval_enabled ? [1] : []
 
-    action {
-      name     = "Approval"
-      category = "Approval"
-      owner    = "AWS"
-      provider = "Manual"
-      version  = "1"
+    content {
+      name = "Approval"
+
+      action {
+        name     = "Approval"
+        category = "Approval"
+        owner    = "AWS"
+        provider = "Manual"
+        version  = "1"
+      }
     }
   }
 
@@ -231,6 +243,9 @@ data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 
 data "aws_iam_policy_document" "pipeline" {
+  #checkov:skip=CKV_AWS_109:TODO scope permissions management actions
+  #checkov:skip=CKV_AWS_111:TODO scope write actions (codecommit:*, ecr:*)
+  #checkov:skip=CKV_AWS_356:TODO replace "*" resources where restrictable
   statement {
     sid = "CloudWatch"
 

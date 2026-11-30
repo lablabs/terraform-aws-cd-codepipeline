@@ -1,23 +1,23 @@
+<!-- BEGIN_TF_DOCS -->
+[<img src="https://cdn.prod.website-files.com/66b4bc4ca83726f5a87183ab/685136470d15399f106cb13e_adcbd542a834a1942d077cd5c09d3057_GitHub%20cover%20image%201584x396.png">](https://lablabs.io/)
+
+**About us:**</br>
+[Labyrinth Labs](https://lablabs.io/) is a one-stop-shop for **DevOps, Cloud & Kubernetes**! We specialize in creating **powerful**, **scalable** and **cloud-native platforms** tailored to elevate your business.
+
+[As a team of experienced DevOps engineers](https://lablabs.io/about/), we know how to help our customers start their journey in the cloud, address the issues they have in their current setups and provide a **strategic solution to transform their infrastructure**.
+
+----
 # AWS CD CodePipeline Terraform module
 
-[![Labyrinth Labs logo](ll-logo.png)](https://www.lablabs.io)
+A Terraform module to create AWS CodeBuild and CodePipeline resources.
 
-We help companies build, run, deploy and scale software and infrastructure by embracing the right technologies and principles. Check out our website at https://lablabs.io/
+[![Terraform validate](https://github.com/lablabs/terraform-aws-cd-codepipeline/actions/workflows/validate.yml/badge.svg)](https://github.com/lablabs/terraform-aws-cd-codepipeline/actions/workflows/validate.yml)
+[![pre-commit](https://github.com/lablabs/terraform-aws-cd-codepipeline/actions/workflows/pre-commit.yml/badge.svg)](https://github.com/lablabs/terraform-aws-cd-codepipeline/actions/workflows/pre-commit.yml)
 
----
-
-![Terraform validation](https://github.com/lablabs/terraform-aws-cd-codepipeline/workflows/Terraform%20validation/badge.svg?branch=master)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-success?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-
-## Description
-
-A terraform module to create AWS CodeBuild and CodePipeline resources.
-
-<!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.0 |
 
@@ -28,7 +28,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_codebuild_project.default](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codebuild_project) | resource |
 | [aws_codepipeline.default](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codepipeline) | resource |
 | [aws_iam_policy.pipeline](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
@@ -46,7 +46,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_codebuild_image_repository_arn"></a> [codebuild\_image\_repository\_arn](#input\_codebuild\_image\_repository\_arn) | n/a | `string` | n/a | yes |
 | <a name="input_codebuild_image_url"></a> [codebuild\_image\_url](#input\_codebuild\_image\_url) | n/a | `string` | n/a | yes |
 | <a name="input_codebuild_security_group_ids"></a> [codebuild\_security\_group\_ids](#input\_codebuild\_security\_group\_ids) | n/a | `list(string)` | n/a | yes |
@@ -69,15 +69,15 @@ No modules.
 | <a name="input_codebuild_compute_type"></a> [codebuild\_compute\_type](#input\_codebuild\_compute\_type) | n/a | `string` | `"BUILD_GENERAL1_SMALL"` | no |
 | <a name="input_codebuild_image_tag"></a> [codebuild\_image\_tag](#input\_codebuild\_image\_tag) | n/a | `string` | `"latest"` | no |
 | <a name="input_codebuild_source_version"></a> [codebuild\_source\_version](#input\_codebuild\_source\_version) | n/a | `string` | `"refs/heads/master"` | no |
-| <a name="input_codepipeline_soapui_run"></a> [codepipeline\_soapui\_run](#input\_codepipeline\_soapui\_run) | n/a | `bool` | `false` | no |
+| <a name="input_codepipeline_approval_enabled"></a> [codepipeline\_approval\_enabled](#input\_codepipeline\_approval\_enabled) | Add the manual Approval stage before Deploy; false skips it (e.g. dev). | `bool` | `true` | no |
+| <a name="input_codepipeline_soapui_run"></a> [codepipeline\_soapui\_run](#input\_codepipeline\_soapui\_run) | n/a | `any` | `false` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | n/a | `map(string)` | `{}` | no |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_pipeline_iam_role_arn"></a> [pipeline\_iam\_role\_arn](#output\_pipeline\_iam\_role\_arn) | n/a |
-<!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 
 ## Contributing and reporting issues
 
@@ -87,13 +87,12 @@ Feel free to create an issue in this repository if you have questions, suggestio
 
 We want to provide high quality code and modules. For this reason we are using
 several [pre-commit hooks](.pre-commit-config.yaml) and
-[GitHub Actions workflow](.github/workflows/main.yml). A pull-request to the
+[GitHub Actions workflows](.github/workflows/). A pull-request to the
 master branch will trigger these validations and lints automatically. Please
 check your code before you will create pull-requests. See
 [pre-commit documentation](https://pre-commit.com/) and
 [GitHub Actions documentation](https://docs.github.com/en/actions) for further
 details.
-
 
 ## License
 
@@ -101,19 +100,22 @@ details.
 
 See [LICENSE](LICENSE) for full details.
 
-    Licensed to the Apache Software Foundation (ASF) under one
-    or more contributor license agreements.  See the NOTICE file
-    distributed with this work for additional information
-    regarding copyright ownership.  The ASF licenses this file
-    to you under the Apache License, Version 2.0 (the
-    "License"); you may not use this file except in compliance
-    with the License.  You may obtain a copy of the License at
+```text
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
 
-      https://www.apache.org/licenses/LICENSE-2.0
+  <https://www.apache.org/licenses/LICENSE-2.0>
 
-    Unless required by applicable law or agreed to in writing,
-    software distributed under the License is distributed on an
-    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-    KIND, either express or implied.  See the License for the
-    specific language governing permissions and limitations
-    under the License.
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+```
+<!-- END_TF_DOCS -->

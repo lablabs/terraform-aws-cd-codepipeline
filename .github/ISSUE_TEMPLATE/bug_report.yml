@@ -1,0 +1,81 @@
+---
+name: Bug report
+description: File a bug report
+title: "bug: "
+labels: bug
+
+body:
+- type: markdown
+  attributes:
+    value: >
+      **Thank you for wanting to report a bug!**
+
+      Verify first that your issue is not
+      [already reported on GitHub](https://github.com/lablabs/terraform-aws-cd-codepipeline/issues?q=is%3Aissue).
+
+      Also test if the latest release is affected too.
+
+- type: textarea
+  attributes:
+    label: Summary
+    description: Explain the problem briefly below.
+    placeholder: >-
+      When I try to do X with the Terraform module from the master branch on GitHub, Y
+      breaks in a way Z under the env E. Here are all the details I know
+      about this problem...
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Terraform Version
+    description: >-
+      Paste verbatim output from `terraform --version` below, under
+      the prompt line. Don't wrap it with triple backticks; your
+      whole input will be turned into a code snippet automatically.
+    render: console
+    placeholder: |
+        $ terraform --version
+        Terraform v1.12.2
+        on linux_amd64
+        + provider registry.terraform.io/hashicorp/aws v6.0.0
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Steps to Reproduce
+    description: |
+      Describe exactly how to reproduce the problem, using a minimal test-case.
+
+      **HINT:** You can paste https://gist.github.com links for larger files.
+    value: |
+      <!--- Paste example terraform code between quotes below -->
+      ```hcl (paste below)
+
+      ```
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Expected Results
+    description: >-
+      Describe what you expected to happen when running the steps above.
+    placeholder: >-
+      I expected X to happen because I assumed Y.
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Actual Results
+    description: |
+      Describe what actually happened.
+
+      Paste verbatim command output and don't wrap it with triple backticks; your
+      whole input will be turned into a code snippet automatically.
+    render: console
+    placeholder: Terraform command output...
+  validations:
+    required: true
