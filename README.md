@@ -70,6 +70,7 @@ No modules.
 | <a name="input_codebuild_image_tag"></a> [codebuild\_image\_tag](#input\_codebuild\_image\_tag) | n/a | `string` | `"latest"` | no |
 | <a name="input_codebuild_source_version"></a> [codebuild\_source\_version](#input\_codebuild\_source\_version) | n/a | `string` | `"refs/heads/master"` | no |
 | <a name="input_codepipeline_approval_enabled"></a> [codepipeline\_approval\_enabled](#input\_codepipeline\_approval\_enabled) | Add the manual Approval stage before Deploy; false skips it (e.g. dev). | `bool` | `true` | no |
+| <a name="input_codepipeline_soapui_enabled"></a> [codepipeline\_soapui\_enabled](#input\_codepipeline\_soapui\_enabled) | Add the SoapUI stage after Source; false skips it. | `bool` | `true` | no |
 | <a name="input_codepipeline_soapui_run"></a> [codepipeline\_soapui\_run](#input\_codepipeline\_soapui\_run) | n/a | `any` | `false` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | n/a | `map(string)` | `{}` | no |
 

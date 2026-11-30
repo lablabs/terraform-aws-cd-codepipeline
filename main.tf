@@ -165,20 +165,24 @@ resource "aws_codepipeline" "default" {
     }
   }
 
-  stage {
-    name = "SoapUI"
+  dynamic "stage" {
+    for_each = var.codepipeline_soapui_enabled ? [1] : []
 
-    action {
-      name            = "SoapUI"
-      category        = "Build"
-      owner           = "AWS"
-      provider        = "CodeBuild"
-      version         = "1"
-      input_artifacts = ["SourceArtifact"]
+    content {
+      name = "SoapUI"
 
-      configuration = {
-        ProjectName          = var.name
-        EnvironmentVariables = "[{\"name\":\"SOAPUI_RUN\",\"value\":\"${var.codepipeline_soapui_run}\",\"type\":\"PLAINTEXT\"}]"
+      action {
+        name            = "SoapUI"
+        category        = "Build"
+        owner           = "AWS"
+        provider        = "CodeBuild"
+        version         = "1"
+        input_artifacts = ["SourceArtifact"]
+
+        configuration = {
+          ProjectName          = var.name
+          EnvironmentVariables = "[{\"name\":\"SOAPUI_RUN\",\"value\":\"${var.codepipeline_soapui_run}\",\"type\":\"PLAINTEXT\"}]"
+        }
       }
     }
   }
